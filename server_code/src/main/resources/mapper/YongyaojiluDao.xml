@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.cl.dao.YongyaojiluDao">
+
+	<!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.cl.entity.YongyaojiluEntity" id="yongyaojiluMap">
+        <result property="jilubianhao" column="jilubianhao"/>
+        <result property="yishengzhanghao" column="yishengzhanghao"/>
+        <result property="jilushijian" column="jilushijian"/>
+        <result property="zhanghao" column="zhanghao"/>
+        <result property="yaopinmingcheng" column="yaopinmingcheng"/>
+        <result property="danjia" column="danjia"/>
+        <result property="shuliang" column="shuliang"/>
+        <result property="yongyaojine" column="yongyaojine"/>
+        <result property="qita" column="qita"/>
+    </resultMap>
+
+    <select id="selectListView"
+		resultType="com.cl.entity.view.YongyaojiluView" >
+
+		SELECT  yongyaojilu.* FROM yongyaojilu  yongyaojilu 	        
+        <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectView"
+		resultType="com.cl.entity.view.YongyaojiluView" >
+		SELECT * FROM yongyaojilu  yongyaojilu <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+
+
+
+</mapper>
